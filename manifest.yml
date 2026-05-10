@@ -8,28 +8,24 @@ permissions:
     - read:jira-work
 
 modules:
-  jira:issueContext:
-    - key: risk-score-issue-context
-      resource: risk-ui
+  jira:projectPage:
+    - key: project-hub-page
+      resource: project-hub-ui
       resolver:
-        function: risk-issue-resolver
-      render: native
-      title: Risk Score
-      label: Risk Score
-      status:
-        type: lozenge
-        value:
-          label: Low Risk
-          type: success
-      dynamicProperties:
-        function: risk-dynamic-props
+        function: project-hub-resolver
+      title: Project Hub
+      pages:
+        - title: Overview
+          route: overview
+        - title: Recent Issues
+          route: recent-issues
+        - title: Team
+          route: team
 
   function:
-    - key: risk-issue-resolver
+    - key: project-hub-resolver
       handler: index.handler
-    - key: risk-dynamic-props
-      handler: index.dynamicProperties
 
 resources:
-  - key: risk-ui
-    path: src/frontend/index.jsx
+  - key: project-hub-ui
+    path: static/project-hub/build
