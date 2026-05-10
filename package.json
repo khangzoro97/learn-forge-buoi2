@@ -2,6 +2,7 @@
   "name": "learn-forge-project-hub",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "lint": "eslint src/**/*.{js,jsx}"

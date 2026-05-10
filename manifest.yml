@@ -1,0 +1,40 @@
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/303b5769-cc94-44e3-ab6f-344bb4afcc67
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
+
+modules:
+  confluence:contextMenu:
+    - key: create-jira-issue-context-menu
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Create Jira Issue
+      viewportSize: medium
+  jira:issuePanel:
+    - key: create-jira-issue-issue-panel
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Create Jira Issue
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:confluence-content.all
+    - read:jira-work
+    - write:jira-work
