@@ -10,32 +10,23 @@ App Forge mẫu: panel **Issue context** với badge (lozenge) **Risk Score** c�
 ## Cài đặt app
 
 1. **Đăng ký app (lần đầu trong thư mục này)**
-
-   ```bash
+  ```bash
    cd learn-forge-buoi2
    npm install
    forge register
-   ```
-
+  ```
    Lệnh `forge register` sẽ cập nhật `app.id` trong `manifest.yml` (thay placeholder). Giữ file đó, đừng commit id production nếu repo công khai mà bạn không muốn lộ.
-
 2. **Triển khai**
-
-   ```bash
+  ```bash
    forge deploy
-   ```
-
+  ```
 3. **Cài lên site Jira**
-
-   ```bash
+  ```bash
    forge install
-   ```
-
+  ```
    Chọn product **Jira**, chọn site và xác nhận quyền (app cần scope `read:jira-work`).
-
 4. **Kiểm tra**
-
-   Mở một issue trên Jira (issue view mới). Ở cột phải, tìm panel **Risk Score** — lozenge bên cạnh sẽ phản ánh priority (High / Medium / Low risk). Bấm mở panel để xem bảng chi tiết.
+  Mở một issue trên Jira (issue view mới). Ở cột phải, tìm panel **Risk Score** — lozenge bên cạnh sẽ phản ánh priority (High / Medium / Low risk). Bấm mở panel để xem bảng chi tiết.
 
 ## Chạy tunnel khi dev (tùy chọn)
 
@@ -47,19 +38,23 @@ Sửa code frontend/resolver, Jira sẽ tải bản dev khi tunnel đang chạy 
 
 ## Cấu trúc chính
 
-| File | Vai trò |
-|------|---------|
-| `manifest.yml` | Khai báo `jira:issueContext`, `resolver`, `dynamicProperties`, `label` / `status` mặc định, `resources` UI Kit |
-| `src/index.js` | Resolver `getIssueSummary` + hàm `dynamicProperties` gọi Jira REST |
-| `src/frontend/index.jsx` | UI khi user mở panel |
 
-## Mapping priority (theo bài)
+| File                     | Vai trò                                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `manifest.yml`           | Khai báo `jira:issueContext`, `resolver`, `dynamicProperties`, `label` / `status` mặc định, `resources` UI Kit |
+| `src/index.js`           | Resolver `getIssueSummary` + hàm `dynamicProperties` gọi Jira REST                                             |
+| `src/frontend/index.jsx` | UI khi user mở panel                                                                                           |
 
-| Priority (Jira) | Lozenge `type` | Nhãn |
-|-----------------|----------------|------|
-| Highest, Critical | `removed` (đỏ) | High Risk |
-| High | `moved` (tím) | Medium Risk |
-| Medium, Low, Lowest | `success` (xanh) | Low Risk |
+
+## Mapping priority
+
+
+| Priority (Jira)     | Lozenge `type`   | Nhãn        |
+| ------------------- | ---------------- | ----------- |
+| Highest, Critical   | `removed` (đỏ)   | High Risk   |
+| High                | `moved` (tím)    | Medium Risk |
+| Medium, Low, Lowest | `success` (xanh) | Low Risk    |
+
 
 ---
 

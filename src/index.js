@@ -37,7 +37,8 @@ async function fetchIssueFields(issueKey, fields) {
   return res.json();
 }
 
-resolver.define('getIssueSummary', async ({ issueKey }) => {
+resolver.define('getIssueSummary', async ({ payload }) => {
+  const issueKey = payload?.issueKey;
   if (!issueKey) {
     throw new Error('Missing issueKey');
   }

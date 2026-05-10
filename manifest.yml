@@ -1,6 +1,5 @@
 app:
-  # Sau khi chạy `forge register` trong thư mục này, CLI sẽ ghi id hợp lệ vào đây.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000001
+  id: ari:cloud:ecosystem::app/18615eb1-f12d-4898-b850-51b8c251d23d
   runtime:
     name: nodejs22.x
 
